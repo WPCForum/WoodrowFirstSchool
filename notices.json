@@ -81,6 +81,12 @@
       "title": "Worcestershire Local Offer",
       "description": "Information about SEND services and support available across Worcestershire.",
       "link": "https://www.worcestershire.gov.uk/sendlocaloffer"
+    },
+    {
+      "type": "video",
+      "title": "What is a Parent Carer?",
+      "video": "https://youtu.be/WjUoYuQ2Q3s",
+      "description": "A short guide from Worcestershire Parent Carer Forum: who is a parent carer, what the legal definition is, and how the role differs from being a parent or a carer."
     }
   ]
 }

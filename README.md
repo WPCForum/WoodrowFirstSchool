@@ -6,6 +6,7 @@ It has three sections:
 
 - **What's on**: workshops, coffee mornings and other events. They're sorted by date, marked "Today", "Tomorrow" or "This week" as they get close, and moved to "Past events" once the date has gone. Parents can add an event to their calendar or share it.
 - **News**: short updates.
+- **Learning**: videos, shown on the page so parents can watch without leaving it.
 - **Useful links**: local support such as SENDIASS and the SEND Local Offer.
 
 ## How to update the noticeboard
@@ -46,6 +47,14 @@ All the content lives in **`notices.json`**. You don't need to touch any other f
 ```json
 { "type": "link", "title": "…", "description": "…", "link": "https://…" }
 ```
+
+### Video template (Learning tab)
+
+```json
+{ "type": "video", "title": "…", "video": "https://youtu.be/…", "description": "…" }
+```
+
+Paste any YouTube link into `video`. The share link from the YouTube app works.
 
 ### Contact button
 

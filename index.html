@@ -111,6 +111,9 @@
   .link-card h3 { color: var(--navy); }
   .arrow { color: var(--pink); font-weight: 800; }
 
+  .video-card { display: block; }
+  .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--navy-deep); margin-bottom: 12px; }
+  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
   .empty {
     text-align: center; padding: 36px 20px; background: var(--card); border: 2px dashed var(--line);
     border-radius: var(--radius); color: var(--muted);
@@ -152,6 +155,7 @@
   <nav class="tabs" role="tablist" aria-label="Noticeboard sections">
     <button class="tab" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="true">What's on <span class="count" id="count-events" hidden></span></button>
     <button class="tab" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" tabindex="-1">News</button>
+    <button class="tab" role="tab" id="tab-learning" aria-controls="panel-learning" aria-selected="false" tabindex="-1">Learning</button>
     <button class="tab" role="tab" id="tab-links" aria-controls="panel-links" aria-selected="false" tabindex="-1">Useful links</button>
   </nav>
 </header>
@@ -168,6 +172,10 @@
   <section class="panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
     <h2>Latest news</h2>
     <div class="list" id="news"></div>
+  </section>
+  <section class="panel" id="panel-learning" role="tabpanel" aria-labelledby="tab-learning" hidden>
+    <h2>Videos and learning</h2>
+    <div class="list" id="learning"></div>
   </section>
   <section class="panel" id="panel-links" role="tabpanel" aria-labelledby="tab-links" hidden>
     <h2>Support and information</h2>
@@ -313,6 +321,25 @@
     ]);
     return link ? el("a", { class: "link-card", href: link, target: "_blank", rel: "noopener" }, [card]) : card;
   }
+  function youtubeId(u) {
+    var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/.exec(u || "");
+    return m ? m[1] : null;
+  }
+  function videoCard(n) {
+    var id = youtubeId(n.video || n.link);
+    var body = el("div", { class: "card-body" }, [
+      id ? el("div", { class: "video-wrap" }, [el("iframe", {
+        src: "https://www.youtube-nocookie.com/embed/" + id + "?rel=0",
+        title: n.title || "Video", loading: "lazy",
+        allow: "accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen",
+        allowfullscreen: "", referrerpolicy: "strict-origin-when-cross-origin"
+      })]) : null,
+      el("h3", { text: n.title || "" }),
+      n.description ? el("p", { class: "desc", text: n.description }) : null,
+      id ? el("div", { class: "actions" }, [el("a", { class: "btn", href: "https://youtu.be/" + id, target: "_blank", rel: "noopener", text: "Watch on YouTube" })]) : null
+    ]);
+    return el("article", { class: "card video-card" + (n.pinned ? " pinned" : "") }, [body]);
+  }
   function empty(msg) { return el("div", { class: "empty", text: msg }); }
 
   function render(data) {
@@ -340,6 +367,12 @@
     var nBox = document.getElementById("news");
     if (news.length) news.forEach(function (n) { nBox.appendChild(newsCard(n)); });
     else nBox.appendChild(empty("No news yet."));
+
+    var vids = notices.filter(function (n) { return n.type === "video"; })
+      .sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0); });
+    var vBox = document.getElementById("learning");
+    if (vids.length) vids.forEach(function (n) { vBox.appendChild(videoCard(n)); });
+    else vBox.appendChild(empty("No videos yet."));
 
     var links = notices.filter(function (n) { return n.type === "link"; });
     var lBox = document.getElementById("links");
