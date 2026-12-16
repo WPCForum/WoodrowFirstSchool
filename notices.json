@@ -5,21 +5,56 @@
   "notices": [
     {
       "type": "event",
-      "pinned": true,
-      "title": "EXAMPLE – Parent carer coffee morning",
-      "date": "2027-01-20",
-      "time": "09:00–10:30",
-      "location": "Woodrow First School (ask at reception)",
-      "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along. Replace this example with your real event.",
+      "title": "Parent carer coffee morning",
+      "date": "2027-01-13",
+      "time": "09:00–11:00",
+      "location": "Woodrow First School",
+      "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along.",
       "link": ""
     },
     {
       "type": "event",
-      "title": "EXAMPLE – Workshop: understanding your child's support",
-      "date": "2027-02-10",
-      "time": "13:30–15:00",
+      "title": "Parent carer coffee morning",
+      "date": "2027-02-03",
+      "time": "09:00–11:00",
       "location": "Woodrow First School",
-      "description": "An informal workshop for parent carers. Replace this example with your real workshop details.",
+      "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along.",
+      "link": ""
+    },
+    {
+      "type": "event",
+      "title": "Parent carer coffee morning",
+      "date": "2027-03-03",
+      "time": "09:00–11:00",
+      "location": "Woodrow First School",
+      "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along.",
+      "link": ""
+    },
+    {
+      "type": "event",
+      "title": "Workshop: Fussy eating",
+      "date": "2027-01-22",
+      "time": "09:15–10:45",
+      "location": "Woodrow First School",
+      "description": "A workshop for parent carers, hosted by the school.",
+      "link": ""
+    },
+    {
+      "type": "event",
+      "title": "Workshop: Sleep",
+      "date": "2027-01-29",
+      "time": "09:15–10:45",
+      "location": "Woodrow First School",
+      "description": "A workshop for parent carers, hosted by the school.",
+      "link": ""
+    },
+    {
+      "type": "event",
+      "title": "Workshop: Behaviour",
+      "date": "2027-02-05",
+      "time": "09:15–10:45",
+      "location": "Woodrow First School",
+      "description": "A workshop for parent carers, hosted by the school.",
       "link": ""
     },
     {
