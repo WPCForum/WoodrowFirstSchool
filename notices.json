@@ -1,0 +1,51 @@
+{
+  "title": "Woodrow First School Parent Carer Noticeboard",
+  "intro": "News, workshops and get-togethers for parent carers at Woodrow First School, from your Parent Carer Ambassador with Worcestershire Parent Carer Forum.",
+  "contactEmail": "",
+  "notices": [
+    {
+      "type": "event",
+      "pinned": true,
+      "title": "EXAMPLE – Parent carer coffee morning",
+      "date": "2027-01-20",
+      "time": "09:00–10:30",
+      "location": "Woodrow First School (ask at reception)",
+      "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along. Replace this example with your real event.",
+      "link": ""
+    },
+    {
+      "type": "event",
+      "title": "EXAMPLE – Workshop: understanding your child's support",
+      "date": "2027-02-10",
+      "time": "13:30–15:00",
+      "location": "Woodrow First School",
+      "description": "An informal workshop for parent carers. Replace this example with your real workshop details.",
+      "link": ""
+    },
+    {
+      "type": "news",
+      "title": "Welcome to the noticeboard",
+      "date": "2026-12-16",
+      "description": "This is where you'll find dates for workshops, coffee mornings and other news for parent carers at Woodrow. Check back regularly.",
+      "link": ""
+    },
+    {
+      "type": "link",
+      "title": "Worcestershire Parent Carer Forum",
+      "description": "The county's parent carer forum, which gives parent carers a voice in how services are shaped.",
+      "link": "https://www.worcestershire.gov.uk/council-services/childrens-services/send-local-offer/news-updates-and-feedback/co-production-how"
+    },
+    {
+      "type": "link",
+      "title": "Worcestershire SENDIASS",
+      "description": "Free, impartial and confidential information, advice and support about special educational needs and disabilities.",
+      "link": "https://www.worcestershire.gov.uk/sendiass"
+    },
+    {
+      "type": "link",
+      "title": "Worcestershire Local Offer",
+      "description": "Information about SEND services and support available across Worcestershire.",
+      "link": "https://www.worcestershire.gov.uk/sendlocaloffer"
+    }
+  ]
+}

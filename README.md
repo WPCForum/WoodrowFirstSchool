@@ -1,0 +1,60 @@
+# Woodrow First School Parent Carer Noticeboard
+
+A simple, mobile-friendly noticeboard for parent carers at Woodrow First School, shared by Worcestershire Parent Carer Forum (WPCF).
+
+It has three sections:
+
+- **What's on**: workshops, coffee mornings and other events. They're sorted by date, marked "Today", "Tomorrow" or "This week" as they get close, and moved to "Past events" once the date has gone. Parents can add an event to their calendar or share it.
+- **News**: short updates.
+- **Useful links**: local support such as SENDIASS and the SEND Local Offer.
+
+## How to update the noticeboard
+
+All the content lives in **`notices.json`**. You don't need to touch any other file.
+
+1. On GitHub, open `notices.json` and tap the pencil (✏️) to edit.
+2. Add, change or remove a notice (see the templates below). Each notice sits between `{ }` and is separated from the next one by a comma.
+3. Tap **Commit changes**. The site updates within a minute or two.
+
+### Event template
+
+```json
+{
+  "type": "event",
+  "title": "Coffee morning",
+  "date": "2027-01-20",
+  "time": "09:00–10:30",
+  "location": "Woodrow First School",
+  "description": "A relaxed drop-in for parent carers.",
+  "link": "",
+  "pinned": false
+}
+```
+
+- `date` must be written as **YYYY-MM-DD**, for example `2027-01-20`.
+- Write `time` like `09:00–10:30` and the calendar button will use those exact times.
+- Set `"pinned": true` to keep a notice at the top with a pink border.
+
+### News template
+
+```json
+{ "type": "news", "title": "…", "date": "2026-12-16", "description": "…", "link": "" }
+```
+
+### Link template
+
+```json
+{ "type": "link", "title": "…", "description": "…", "link": "https://…" }
+```
+
+### Contact button
+
+Put an email address in `"contactEmail"` at the top of the file to show a "Get in touch" button. Leave it as `""` to hide the button.
+
+## Privacy
+
+This repository is **public**. Never add pupils' names, family details, phone numbers or anything personal. Stick to general community information.
+
+## Hosting
+
+The site is served by GitHub Pages from the `main` branch (Settings → Pages).
