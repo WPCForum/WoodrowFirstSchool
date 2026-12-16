@@ -129,6 +129,16 @@
   .contact p { margin: 0; }
   .contact .btn { border-color: #fff; }
 
+  .update-btn {
+    position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%);
+    z-index: 50; border: 0; cursor: pointer; background: var(--pink); color: #fff;
+    font: 700 1rem "Montserrat", system-ui, sans-serif; padding: 14px 22px; border-radius: 99px;
+    box-shadow: 0 6px 20px rgba(0, 63, 87, .3); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .update-btn { animation: pop .35s ease-out; }
+    @keyframes pop { from { transform: translate(-50%, 30px); opacity: 0; } to { transform: translate(-50%, 0); opacity: 1; } }
+  }
   footer { text-align: center; color: var(--muted); font-size: .85rem; padding: 0 16px 32px; }
   .error { background: #fff3f6; border: 1px solid #f2b9cf; color: #7a1d45; padding: 14px; border-radius: 12px; }
 
@@ -187,6 +197,8 @@
     <a class="btn primary" id="contact-btn" href="#">Email us</a>
   </div>
 </main>
+
+<button class="update-btn" id="update-btn" type="button" hidden aria-live="polite">🔔 Updates available – tap to refresh</button>
 
 <footer>
   <p>Shared by Worcestershire Parent Carer Forum for parent carers at Woodrow First School.</p>
@@ -406,8 +418,26 @@
   var start = document.getElementById("tab-" + location.hash.slice(1));
   if (start) select(start);
 
-  fetch("notices.json?v=" + Date.now(), { cache: "no-store" })
-    .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  // Check for updates while the page is open
+  var loadedText = null;
+  function getNotices() {
+    return fetch("notices.json?v=" + Date.now(), { cache: "no-store" })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
+  }
+  var updateBtn = document.getElementById("update-btn");
+  updateBtn.addEventListener("click", function () { location.reload(); });
+  function checkForUpdate() {
+    if (loadedText === null || !updateBtn.hidden || document.hidden) return;
+    getNotices().then(function (t) {
+      if (t !== loadedText) updateBtn.hidden = false;
+    }).catch(function () {});
+  }
+  setInterval(checkForUpdate, 120000);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) checkForUpdate(); });
+  window.addEventListener("focus", checkForUpdate);
+
+  getNotices()
+    .then(function (t) { loadedText = t; return JSON.parse(t); })
     .then(render)
     .catch(function () {
       document.getElementById("events").appendChild(el("div", { class: "error", text: "Sorry, the noticeboard couldn't load just now. Please try again later." }));
