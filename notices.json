@@ -152,6 +152,38 @@
           "done": false
         }
       ]
+    },
+    {
+      "type": "project",
+      "id": "neurodiversity-guide",
+      "status": "Coming soon",
+      "title": "Woodrow First School Guide to Neurodiversity",
+      "when": "Spring term 2027",
+      "description": "An idea for a guide to neurodiversity written by Woodrow parent carers, for parents and staff. Nothing is decided yet. We're seeing who'd like to be involved.",
+      "details": "An idea for a guide to neurodiversity written by Woodrow parent carers, for parents and staff.\n\nParent carers would share what has worked and what has been hard at home. Your Parent Carer Ambassador would add research and signposting to back up those experiences.\n\nNo children or families will be named.\n\nNothing is decided yet. We're seeing who'd like to be involved.",
+      "involve": "Interested in helping write the guide? Reply or give a 👍 in the parent carer community group, or chat to us at a coffee morning.",
+      "timeline": [
+        {
+          "date": "December 2026",
+          "label": "Seeing who'd like to get involved",
+          "done": false
+        },
+        {
+          "date": "January 2027",
+          "label": "Project launch at our first session",
+          "done": false
+        },
+        {
+          "date": "Spring term 2027",
+          "label": "Writing the guide together",
+          "done": false
+        },
+        {
+          "date": "To be confirmed",
+          "label": "Guide shared with parents and staff",
+          "done": false
+        }
+      ]
     }
   ]
 }
