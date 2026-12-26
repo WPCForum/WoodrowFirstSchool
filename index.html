@@ -100,6 +100,8 @@
   .card h3 { margin: 0 0 6px; font-size: 1.08rem; line-height: 1.3; color: var(--ink); }
   .meta { color: var(--muted); font-size: .95rem; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .desc { margin: 0; white-space: pre-line; }
+  .part-of { margin: 10px 0 0; font-size: .95rem; padding: 8px 12px; background: #fbe3ee; border-radius: 10px; color: var(--pink-deep); font-weight: 600; }
+  .part-of a { color: var(--pink-deep); font-weight: 800; }
   .host { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 4px 12px 4px 4px;
     background: #f1f8e4; border: 1px solid #cfe5a6; border-radius: 10px; font-weight: 700; font-size: .88rem; color: #3d5a12; white-space: nowrap; }
   .host img { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; background: #fff; }
@@ -300,6 +302,7 @@
     else if (navigator.clipboard) { navigator.clipboard.writeText(text + "\n" + location.href).then(function () { alert("Copied – paste it into a message to share."); }); }
   }
 
+  var PROJECTS = {};
   function eventCard(n, isPast) {
     var d = parseDate(n.date);
     var badges = el("div", { class: "badges" });
@@ -324,6 +327,7 @@
     }
     var link = safeLink(n.link);
     if (link) actions.appendChild(el("a", { class: "btn", href: link, target: "_blank", rel: "noopener", text: n.linkText || "Find out more" }));
+    var proj = n.project && PROJECTS[n.project];
     return el("article", { class: "card" + (n.pinned && !isPast ? " pinned" : "") }, [
       d ? dateBlock(d) : null,
       el("div", { class: "card-body" }, [
@@ -334,6 +338,10 @@
           el("span", { text: "Hosted by the school" })
         ]) : null,
         n.description ? el("p", { class: "desc", text: n.description }) : null,
+        proj ? el("p", { class: "part-of" }, [
+          document.createTextNode("Part of: "),
+          el("a", { href: "project.html?id=" + encodeURIComponent(n.project), text: proj.title + " →" })
+        ]) : null,
         actions.children.length ? actions : null
       ])
     ]);
@@ -409,6 +417,7 @@
   function render(data) {
     if (data.intro) document.getElementById("intro").textContent = data.intro;
     var notices = Array.isArray(data.notices) ? data.notices : [];
+    notices.forEach(function (n) { if (n.type === "project" && n.id) PROJECTS[n.id] = n; });
     var now = today();
 
     var events = notices.filter(function (n) { return n.type === "event" && parseDate(n.date); });

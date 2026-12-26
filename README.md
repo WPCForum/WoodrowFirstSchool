@@ -64,7 +64,7 @@ All the content lives in **`notices.json`**. You don't need to touch any other f
 - `id` gives the project its own page (`project.html?id=…`) and a "View project" button. Use short lowercase words with hyphens, e.g. `middle-school`.
 - `details` (optional) is a longer write-up for the project page. If it's missing, the page uses `description`.
 - `timeline` (optional) is a list of steps: `{ "date": "Spring term 2027", "label": "…", "done": false }`.
-- To show an event on a project's page, add `"project": "<the project's id>"` to the event.
+- To link an event to a project, add `"project": "<the project's id>"` to the event. It then shows on the project page, and the event card gets a "Part of: …" link.
 
 ### Video template (Learning tab)
 

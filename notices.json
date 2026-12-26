@@ -10,7 +10,8 @@
       "time": "09:00–11:00",
       "location": "Woodrow First School",
       "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along.",
-      "link": ""
+      "link": "",
+      "project": "neurodiversity-guide"
     },
     {
       "type": "event",
@@ -19,7 +20,8 @@
       "time": "09:00–11:00",
       "location": "Woodrow First School",
       "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along.",
-      "link": ""
+      "link": "",
+      "project": "neurodiversity-guide"
     },
     {
       "type": "event",
@@ -28,7 +30,8 @@
       "time": "09:00–11:00",
       "location": "Woodrow First School",
       "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along.",
-      "link": ""
+      "link": "",
+      "project": "neurodiversity-guide"
     },
     {
       "type": "event",
@@ -90,6 +93,38 @@
       "title": "What is a Parent Carer?",
       "video": "https://youtu.be/WjUoYuQ2Q3s",
       "description": "A short guide from Worcestershire Parent Carer Forum: who is a parent carer, what the legal definition is, and how the role differs from being a parent or a carer."
+    },
+    {
+      "type": "project",
+      "id": "neurodiversity-guide",
+      "status": "In progress",
+      "title": "Woodrow First School Guide to Neurodiversity",
+      "when": "Spring term 2027",
+      "description": "An idea for a guide to neurodiversity written by Woodrow parent carers, for parents and staff. Nothing is decided yet. We're seeing who'd like to be involved.",
+      "details": "An idea for a guide to neurodiversity written by Woodrow parent carers, for parents and staff.\n\nParent carers would share what has worked and what has been hard at home. Your Parent Carer Ambassador would add research and signposting to back up those experiences.\n\nNo children or families will be named.\n\nNothing is decided yet. We're seeing who'd like to be involved.",
+      "involve": "Interested in helping write the guide? Reply or give a 👍 in the parent carer community group, or come along to a coffee morning.",
+      "timeline": [
+        {
+          "date": "December 2026",
+          "label": "Seeing who'd like to get involved",
+          "done": false
+        },
+        {
+          "date": "13 Jan 2027",
+          "label": "Project launch at our first coffee morning",
+          "done": false
+        },
+        {
+          "date": "Spring term 2027",
+          "label": "Writing the guide together",
+          "done": false
+        },
+        {
+          "date": "To be confirmed",
+          "label": "Guide shared with parents and staff",
+          "done": false
+        }
+      ]
     },
     {
       "type": "project",
