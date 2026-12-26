@@ -82,6 +82,12 @@
     padding: 18px; display: flex; gap: 16px; align-items: flex-start;
     box-shadow: 0 1px 2px rgba(0, 63, 87, .05);
   }
+  .month-heading {
+    font-family: "Montserrat", system-ui, sans-serif; font-size: 1rem; font-weight: 800; color: var(--navy);
+    text-transform: uppercase; letter-spacing: .06em; margin: 14px 0 0; display: flex; align-items: center; gap: 12px;
+  }
+  .month-heading::after { content: ""; flex: 1; height: 2px; background: var(--green); border-radius: 2px; }
+  .list > .month-heading:first-child { margin-top: 0; }
   .card.pinned { border: 2px solid var(--pink); }
   .date-block {
     flex-shrink: 0; width: 64px; text-align: center; border-radius: 12px;
@@ -399,12 +405,21 @@
 
     var events = notices.filter(function (n) { return n.type === "event" && parseDate(n.date); });
     var upcoming = events.filter(function (n) { return parseDate(n.date) >= now; })
-      .sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || parseDate(a.date) - parseDate(b.date); });
+      .sort(function (a, b) { return parseDate(a.date) - parseDate(b.date); });
     var past = events.filter(function (n) { return parseDate(n.date) < now; })
       .sort(function (a, b) { return parseDate(b.date) - parseDate(a.date); }).slice(0, 10);
 
     var evBox = document.getElementById("events");
-    if (upcoming.length) upcoming.forEach(function (n) { evBox.appendChild(eventCard(n, false)); });
+    var FULL = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    var lastMonth = null;
+    if (upcoming.length) upcoming.forEach(function (n) {
+      var d = parseDate(n.date), key = d.getFullYear() + "-" + d.getMonth();
+      if (key !== lastMonth) {
+        lastMonth = key;
+        evBox.appendChild(el("h3", { class: "month-heading", text: FULL[d.getMonth()] + " " + d.getFullYear() }));
+      }
+      evBox.appendChild(eventCard(n, false));
+    });
     else evBox.appendChild(empty("No upcoming events just now. New dates will appear here."));
     if (upcoming.length) { var c = document.getElementById("count-events"); c.textContent = upcoming.length; c.hidden = false; }
     if (past.length) {
