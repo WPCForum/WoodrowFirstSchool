@@ -482,12 +482,20 @@
   if (start) select(start);
 
   // Check for updates while the page is open
-  var loadedText = null, loadedPage = null;
+  var loadedText = null;
+  function fingerprint(doc) {
+    var parts = [];
+    Array.prototype.forEach.call(doc.querySelectorAll("style, script, nav.tabs, main"), function (n) {
+      parts.push(n.tagName === "MAIN" ? n.querySelectorAll("section").length : n.textContent.trim());
+    });
+    return parts.join("|");
+  }
+  var loadedPage = fingerprint(document);
   function getPage() {
     return fetch(location.pathname + "?v=" + Date.now(), { cache: "no-store" })
-      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
+      .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(function (t) { return fingerprint(new DOMParser().parseFromString(t, "text/html")); });
   }
-  getPage().then(function (t) { loadedPage = t; }).catch(function () {});
   function getNotices() {
     return fetch("notices.json?v=" + Date.now(), { cache: "no-store" })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); });
@@ -500,11 +508,11 @@
     if (loadedText === null || !updateBtn.hidden || document.hidden) return;
     getNotices().then(function (t) {
       if (t !== loadedText) { updateBtn.hidden = false; return; }
-      if (loadedPage === null) return;
       return getPage().then(function (pg) { if (pg !== loadedPage) updateBtn.hidden = false; });
     }).catch(function () {});
   }
   setInterval(checkForUpdate, 120000);
+  setTimeout(checkForUpdate, 3000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) checkForUpdate(); });
   window.addEventListener("focus", checkForUpdate);
 
