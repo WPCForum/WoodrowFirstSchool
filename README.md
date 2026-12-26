@@ -61,6 +61,10 @@ All the content lives in **`notices.json`**. You don't need to touch any other f
 - `involve` (optional) shows under "How you can help".
 - `when` (optional) is free text, for example `Spring term 2027`.
 - `link` (optional) adds a "Get involved" button, such as a link to a form.
+- `id` gives the project its own page (`project.html?id=…`) and a "View project" button. Use short lowercase words with hyphens, e.g. `middle-school`.
+- `details` (optional) is a longer write-up for the project page. If it's missing, the page uses `description`.
+- `timeline` (optional) is a list of steps: `{ "date": "Spring term 2027", "label": "…", "done": false }`.
+- To show an event on a project's page, add `"project": "<the project's id>"` to the event.
 
 ### Video template (Learning tab)
 

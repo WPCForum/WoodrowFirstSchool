@@ -10,7 +10,8 @@
       "time": "09:00–11:00",
       "location": "Woodrow First School",
       "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along.",
-      "link": ""
+      "link": "",
+      "project": "community"
     },
     {
       "type": "event",
@@ -19,7 +20,8 @@
       "time": "09:00–11:00",
       "location": "Woodrow First School",
       "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along.",
-      "link": ""
+      "link": "",
+      "project": "community"
     },
     {
       "type": "event",
@@ -28,7 +30,8 @@
       "time": "09:00–11:00",
       "location": "Woodrow First School",
       "description": "A relaxed drop-in to meet other parent carers. No need to book, just come along.",
-      "link": ""
+      "link": "",
+      "project": "community"
     },
     {
       "type": "event",
@@ -96,20 +99,59 @@
       "status": "In progress",
       "title": "Growing our parent carer community",
       "description": "Building a friendly, welcoming community for parent carers at Woodrow, starting with regular coffee mornings. The group will shape what it becomes.",
-      "involve": "Come along to a coffee morning, or bring a friend who might find it helpful."
+      "involve": "Come along to a coffee morning, or bring a friend who might find it helpful.",
+      "id": "community",
+      "timeline": [
+        {
+          "date": "13 Jan 2027",
+          "label": "Coffee mornings begin",
+          "done": false
+        }
+      ]
     },
     {
       "type": "project",
       "status": "Completed",
       "title": "Parent carer voice: Woodrow's inclusion strategy",
       "description": "Parent carers shared their views on the school's inclusion priorities: neurodiversity, social, emotional and mental health (SEMH), and speech and language. Thank you to everyone who took part.",
-      "note": "Impact Case Study coming soon"
+      "note": "Impact Case Study coming soon",
+      "id": "inclusion-strategy",
+      "timeline": [
+        {
+          "date": "4 Nov 2026",
+          "label": "Consultation opened to parent carers",
+          "done": true
+        },
+        {
+          "date": "Autumn term 2026",
+          "label": "Consultation completed",
+          "done": true
+        },
+        {
+          "date": "Coming soon",
+          "label": "Impact Case Study published",
+          "done": false
+        }
+      ]
     },
     {
       "type": "project",
       "status": "Coming soon",
       "title": "Moving on to middle school",
-      "description": "A longer-term plan to link Woodrow's parent carer community with parent carer communities at middle schools, so families feel supported through the move from first to middle school."
+      "description": "A longer-term plan to link Woodrow's parent carer community with parent carer communities at middle schools, so families feel supported through the move from first to middle school.",
+      "id": "middle-school",
+      "timeline": [
+        {
+          "date": "First step",
+          "label": "Parent carer communities set up in middle schools",
+          "done": false
+        },
+        {
+          "date": "Next",
+          "label": "Woodrow and middle school communities linked up",
+          "done": false
+        }
+      ]
     }
   ]
 }
