@@ -97,17 +97,33 @@
     {
       "type": "project",
       "status": "In progress",
-      "title": "Growing our parent carer community",
-      "description": "Building a friendly, welcoming community for parent carers at Woodrow, starting with regular coffee mornings. The group will shape what it becomes.",
-      "involve": "Come along to a coffee morning, or bring a friend who might find it helpful.",
+      "title": "Increasing parent carer engagement",
+      "description": "Bringing more Woodrow parent carers together, through regular coffee mornings and a spring project to write a Woodrow First School Guide to Neurodiversity.",
+      "involve": "Come along to a coffee morning, or bring a friend who might find it helpful. Interested in helping write the guide? Reply or give a 👍 in the parent carer community group.",
       "id": "community",
       "timeline": [
         {
-          "date": "13 Jan 2027",
-          "label": "Coffee mornings begin",
+          "date": "December 2026",
+          "label": "Seeing who'd like to help write the guide",
+          "done": false
+        },
+        {
+          "date": "January 2027",
+          "label": "Coffee mornings begin, and the guide project launches at our first session",
+          "done": false
+        },
+        {
+          "date": "Spring term 2027",
+          "label": "Writing the guide together",
+          "done": false
+        },
+        {
+          "date": "To be confirmed",
+          "label": "Guide shared with parents and staff",
           "done": false
         }
-      ]
+      ],
+      "details": "Building a friendly, welcoming community for parent carers at Woodrow, so more families feel involved. It starts with coffee mornings, and the group will shape what it becomes.\n\nSpring project: Woodrow First School Guide to Neurodiversity\nAn idea for a guide written by Woodrow parent carers, for parents and staff. Parent carers would share what has worked and what has been hard at home. Your Parent Carer Ambassador would add research and signposting to back up those experiences. No children or families will be named.\n\nNothing is decided yet. We're seeing who'd like to be involved."
     },
     {
       "type": "project",
@@ -149,38 +165,6 @@
         {
           "date": "Next",
           "label": "Woodrow and middle school communities linked up",
-          "done": false
-        }
-      ]
-    },
-    {
-      "type": "project",
-      "id": "neurodiversity-guide",
-      "status": "Coming soon",
-      "title": "Woodrow First School Guide to Neurodiversity",
-      "when": "Spring term 2027",
-      "description": "An idea for a guide to neurodiversity written by Woodrow parent carers, for parents and staff. Nothing is decided yet. We're seeing who'd like to be involved.",
-      "details": "An idea for a guide to neurodiversity written by Woodrow parent carers, for parents and staff.\n\nParent carers would share what has worked and what has been hard at home. Your Parent Carer Ambassador would add research and signposting to back up those experiences.\n\nNo children or families will be named.\n\nNothing is decided yet. We're seeing who'd like to be involved.",
-      "involve": "Interested in helping write the guide? Reply or give a 👍 in the parent carer community group, or chat to us at a coffee morning.",
-      "timeline": [
-        {
-          "date": "December 2026",
-          "label": "Seeing who'd like to get involved",
-          "done": false
-        },
-        {
-          "date": "January 2027",
-          "label": "Project launch at our first session",
-          "done": false
-        },
-        {
-          "date": "Spring term 2027",
-          "label": "Writing the guide together",
-          "done": false
-        },
-        {
-          "date": "To be confirmed",
-          "label": "Guide shared with parents and staff",
           "done": false
         }
       ]
