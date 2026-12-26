@@ -384,6 +384,7 @@
         el("h3", { text: n.title || "" }),
         n.when ? el("p", { class: "meta", text: "🗓 " + n.when }) : null,
         n.description ? el("p", { class: "desc", text: n.description }) : null,
+        n.note ? el("div", { class: "badges", style: "margin-top:10px;margin-bottom:0" }, [el("span", { class: "badge soon", text: "📄 " + n.note })]) : null,
         n.involve ? el("p", { class: "desc", style: "margin-top:8px" }, [el("strong", { text: "How you can help: " }), document.createTextNode(n.involve)]) : null,
         actions.children.length ? actions : null
       ])

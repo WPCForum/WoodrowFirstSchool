@@ -56,6 +56,7 @@ All the content lives in **`notices.json`**. You don't need to touch any other f
 ```
 
 - `status` can be `In progress`, `Coming soon` or `Completed`.
+- `note` (optional) shows a highlighted label, for example `Impact Case Study coming soon`.
 - `involve` (optional) shows under "How you can help".
 - `when` (optional) is free text, for example `Spring term 2027`.
 - `link` (optional) adds a "Get involved" button, such as a link to a form.
