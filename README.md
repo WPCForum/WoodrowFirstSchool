@@ -6,6 +6,7 @@ It has three sections:
 
 - **What's on**: workshops, coffee mornings and other events. They're sorted by date, marked "Today", "Tomorrow" or "This week" as they get close, and moved to "Past events" once the date has gone. Parents can add an event to their calendar or share it.
 - **News**: short updates.
+- **Projects**: what the parent carer community is working on, with a status (In progress, Coming soon or Completed).
 - **Learning**: videos, shown on the page so parents can watch without leaving it.
 - **Useful links**: local support such as SENDIASS and the SEND Local Offer.
 
@@ -47,6 +48,17 @@ All the content lives in **`notices.json`**. You don't need to touch any other f
 ```json
 { "type": "link", "title": "…", "description": "…", "link": "https://…" }
 ```
+
+### Project template (Projects tab)
+
+```json
+{ "type": "project", "status": "In progress", "title": "…", "description": "…", "involve": "…", "when": "", "link": "" }
+```
+
+- `status` can be `In progress`, `Coming soon` or `Completed`.
+- `involve` (optional) shows under "How you can help".
+- `when` (optional) is free text, for example `Spring term 2027`.
+- `link` (optional) adds a "Get involved" button, such as a link to a form.
 
 ### Video template (Learning tab)
 

@@ -111,6 +111,14 @@
   .link-card h3 { color: var(--navy); }
   .arrow { color: var(--pink); font-weight: 800; }
 
+  .status { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; font-family: "Montserrat", system-ui, sans-serif; }
+  .status.now { background: var(--pink); color: #fff; }
+  .status.soon { background: var(--green-soft); color: var(--navy-deep); }
+  .status.done { background: #e9eef0; color: var(--muted); }
+  .project-card { border-left: 6px solid var(--navy); }
+  .project-card.s-now { border-left-color: var(--pink); }
+  .project-card.s-soon { border-left-color: var(--green); }
+  .project-card.s-done { border-left-color: #b9c7cd; }
   .video-card { display: block; }
   .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: var(--navy-deep); margin-bottom: 12px; }
   .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
@@ -143,6 +151,9 @@
   .error { background: #fff3f6; border: 1px solid #f2b9cf; color: #7a1d45; padding: 14px; border-radius: 12px; }
 
   @media (max-width: 520px) {
+    nav.tabs { flex-wrap: wrap; gap: 6px; padding-bottom: 12px; }
+    .tab { padding: 8px 12px; border-radius: 99px; font-size: .88rem; background: rgba(255,255,255,.1); }
+    .tab[aria-selected="true"] { background: #fff; }
     .logo { width: 76px; }
     .card { padding: 14px; gap: 12px; }
     .date-block { width: 56px; }
@@ -165,6 +176,7 @@
   <nav class="tabs" role="tablist" aria-label="Noticeboard sections">
     <button class="tab" role="tab" id="tab-events" aria-controls="panel-events" aria-selected="true">What's on <span class="count" id="count-events" hidden></span></button>
     <button class="tab" role="tab" id="tab-news" aria-controls="panel-news" aria-selected="false" tabindex="-1">News</button>
+    <button class="tab" role="tab" id="tab-projects" aria-controls="panel-projects" aria-selected="false" tabindex="-1">Projects</button>
     <button class="tab" role="tab" id="tab-learning" aria-controls="panel-learning" aria-selected="false" tabindex="-1">Learning</button>
     <button class="tab" role="tab" id="tab-links" aria-controls="panel-links" aria-selected="false" tabindex="-1">Useful links</button>
   </nav>
@@ -182,6 +194,10 @@
   <section class="panel" id="panel-news" role="tabpanel" aria-labelledby="tab-news" hidden>
     <h2>Latest news</h2>
     <div class="list" id="news"></div>
+  </section>
+  <section class="panel" id="panel-projects" role="tabpanel" aria-labelledby="tab-projects" hidden>
+    <h2>Our projects</h2>
+    <div class="list" id="projects"></div>
   </section>
   <section class="panel" id="panel-learning" role="tabpanel" aria-labelledby="tab-learning" hidden>
     <h2>Videos and learning</h2>
@@ -352,6 +368,27 @@
     ]);
     return el("article", { class: "card video-card" + (n.pinned ? " pinned" : "") }, [body]);
   }
+  var STATUS = {
+    "in progress": ["now", "In progress"], "now": ["now", "In progress"],
+    "coming soon": ["soon", "Coming soon"], "planned": ["soon", "Coming soon"], "soon": ["soon", "Coming soon"],
+    "completed": ["done", "Completed"], "done": ["done", "Completed"]
+  };
+  function projectCard(n) {
+    var st = STATUS[String(n.status || "").toLowerCase()] || null;
+    var link = safeLink(n.link);
+    var actions = el("div", { class: "actions" });
+    if (link) actions.appendChild(el("a", { class: "btn primary", href: link, target: "_blank", rel: "noopener", text: n.linkText || "Get involved" }));
+    return el("article", { class: "card project-card" + (st ? " s-" + st[0] : "") + (n.pinned ? " pinned" : "") }, [
+      el("div", { class: "card-body" }, [
+        st ? el("div", { class: "badges" }, [el("span", { class: "status " + st[0], text: st[1] })]) : null,
+        el("h3", { text: n.title || "" }),
+        n.when ? el("p", { class: "meta", text: "🗓 " + n.when }) : null,
+        n.description ? el("p", { class: "desc", text: n.description }) : null,
+        n.involve ? el("p", { class: "desc", style: "margin-top:8px" }, [el("strong", { text: "How you can help: " }), document.createTextNode(n.involve)]) : null,
+        actions.children.length ? actions : null
+      ])
+    ]);
+  }
   function empty(msg) { return el("div", { class: "empty", text: msg }); }
 
   function render(data) {
@@ -379,6 +416,16 @@
     var nBox = document.getElementById("news");
     if (news.length) news.forEach(function (n) { nBox.appendChild(newsCard(n)); });
     else nBox.appendChild(empty("No news yet."));
+
+    var order = { now: 0, soon: 1, done: 2 };
+    var projs = notices.filter(function (n) { return n.type === "project"; })
+      .sort(function (a, b) {
+        var sa = (STATUS[String(a.status || "").toLowerCase()] || ["now"])[0], sb = (STATUS[String(b.status || "").toLowerCase()] || ["now"])[0];
+        return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0) || order[sa] - order[sb];
+      });
+    var pBox = document.getElementById("projects");
+    if (projs.length) projs.forEach(function (n) { pBox.appendChild(projectCard(n)); });
+    else pBox.appendChild(empty("No projects yet."));
 
     var vids = notices.filter(function (n) { return n.type === "video"; })
       .sort(function (a, b) { return (b.pinned ? 1 : 0) - (a.pinned ? 1 : 0); });
