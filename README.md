@@ -35,6 +35,7 @@ All the content lives in **`notices.json`**. You don't need to touch any other f
 
 - `date` must be written as **YYYY-MM-DD**, for example `2027-01-20`.
 - Write `time` like `09:00–10:30` and the calendar button will use those exact times.
+- Add `"host": "school"` to show the Woodrow crest and "Hosted by the school".
 - Set `"pinned": true` to keep a notice at the top with a pink border.
 
 ### News template

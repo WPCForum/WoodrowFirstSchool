@@ -100,6 +100,9 @@
   .card h3 { margin: 0 0 6px; font-size: 1.08rem; line-height: 1.3; color: var(--ink); }
   .meta { color: var(--muted); font-size: .95rem; margin: 0 0 8px; display: flex; flex-wrap: wrap; gap: 4px 14px; }
   .desc { margin: 0; white-space: pre-line; }
+  .host { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 8px; padding: 4px 12px 4px 4px;
+    background: #f1f8e4; border: 1px solid #cfe5a6; border-radius: 10px; font-weight: 700; font-size: .88rem; color: #3d5a12; white-space: nowrap; }
+  .host img { width: 30px; height: 30px; object-fit: contain; border-radius: 6px; background: #fff; }
   .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
   .badge { font-size: .72rem; font-weight: 700; padding: 3px 9px; border-radius: 99px; background: var(--green-soft); color: var(--navy-deep); }
   .badge.soon { background: var(--pink); color: #fff; }
@@ -326,6 +329,10 @@
       el("div", { class: "card-body" }, [
         badges.children.length ? badges : null,
         el("h3", { text: n.title || "" }), meta,
+        n.host === "school" ? el("p", { class: "host" }, [
+          el("img", { src: "assets/woodrow-crest.jpg", alt: "", width: "28", height: "28" }),
+          el("span", { text: "Hosted by the school" })
+        ]) : null,
         n.description ? el("p", { class: "desc", text: n.description }) : null,
         actions.children.length ? actions : null
       ])
